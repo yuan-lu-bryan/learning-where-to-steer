@@ -11,7 +11,7 @@ See [paretoflow_rfm.py](experiments/paretoflow_rfm.py) for noise steering and [p
 
 ## Installation
 
-We used Python 3.8, PyTorch 2.0.1 and CUDA 11.8 on NVIDIA RTX A6000 GPUs. The commands below assume Linux x86-64 (glibc 2.28 or later) and Conda.
+We used Python 3.8.20, PyTorch 2.0.1 and CUDA 11.8 on NVIDIA RTX A6000 GPUs. The commands below assume Linux x86-64 (glibc 2.28 or later) and Conda.
 
 ```bash
 git clone https://github.com/yuan-lu-bryan/learning-where-to-steer.git

@@ -19,8 +19,8 @@ Pillow==9.4.0
 higher==0.2.1
 wandb==0.17.7
 gin-config==0.5.0
-einops==0.7.0
-accelerate==0.25.0
-torchdiffeq==0.2.3
+einops==0.8.1
+accelerate==1.0.1
+torchdiffeq==0.2.5
 pygmo==2.19.5
 

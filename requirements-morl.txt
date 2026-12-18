@@ -4,6 +4,6 @@ gym==0.14.0
 mujoco-py==2.1.2.14
 cffi==1.16.0
 imageio==2.34.0
-glfw==2.7.0
+glfw==2.10.0
 PyOpenGL==3.1.7
 
