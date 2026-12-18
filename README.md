@@ -58,8 +58,7 @@ To run RFM-AN on ZDT2 with seed 0, train the flow and one predictor per objectiv
 ```bash
 GPUS=0 TASKS=zdt2 SEEDS=0 bash scripts/train_rfm.sh
 
-GPUS=0 TASKS=zdt2 SEEDS=0 METHODS=adaptive_noise \
-    RFM_STAGE1_STEERING_MODE=soft_spectral bash scripts/sample_rfm.sh
+GPUS=0 TASKS=zdt2 SEEDS=0 METHODS=adaptive_noise bash scripts/sample_rfm.sh
 ```
 
 The first sampling run builds the RFM cache. All four methods share the same flow and predictors. To try another method, change `METHODS` and rerun just the sampling command.
@@ -71,7 +70,7 @@ The first sampling run builds the RFM cache. All four methods share the same flo
 | RFM-DAMG | `data_adaptive_manifold_guidance` | Projects the filtered gradient onto a local tangent space when one can be estimated |
 | RFM-Cone | `cone_projected` | Projects a preference direction onto the common ascent cone |
 
-All four methods use `soft_spectral` in the paper. If you omit `RFM_STAGE1_STEERING_MODE`, AN and APG default to hard steering.
+By default, `sample_rfm.sh` runs all four methods with `soft_spectral` steering, as in Table 1.
 
 The sampler writes one `*_hv_results.json` file per run to `experiments/results/saved_metrics_enhanced_training_v1/`. On ZDT2, `hypervolume/D(best)` should be about **4.68**.
 
@@ -86,8 +85,7 @@ export RUN_TAG=table1
 export RFM_CACHE_DIR=experiments/results/rfm_cache_table1
 
 bash scripts/train_rfm.sh
-METHODS="adaptive_noise adaptive_projected_guidance data_adaptive_manifold_guidance cone_projected" \
-    RFM_STAGE1_STEERING_MODE=soft_spectral bash scripts/sample_rfm.sh
+bash scripts/sample_rfm.sh
 ```
 
 Use `DRY_RUN=1` to print the commands without starting any jobs. If you retrain the flow or predictors, choose a new `RFM_CACHE_DIR`. Changing `RUN_TAG` alone does not invalidate the cache.

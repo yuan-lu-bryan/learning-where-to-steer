@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Main RFM methods. METHODS=paretoflow_plus uses the same improved flow/proxies.
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
-# auto preserves the primary repository launcher's method-specific defaults.
-STEERING_MODE=${RFM_STAGE1_STEERING_MODE:-auto}
+# Table 1 uses soft spectral steering for all four RFM methods.
+STEERING_MODE=${RFM_STAGE1_STEERING_MODE:-soft_spectral}
 case "$STEERING_MODE" in auto|adaptive_hard|soft_spectral) ;; *) echo "Invalid RFM_STAGE1_STEERING_MODE" >&2; exit 2;; esac
-method_input=${METHODS:-adaptive_noise adaptive_projected_guidance data_adaptive_manifold_guidance crd_reduced cone_projected}
+method_input=${METHODS:-adaptive_noise adaptive_projected_guidance data_adaptive_manifold_guidance cone_projected}
 read -r -a METHOD_VALUES <<< "${method_input//$'\n'/ }"
 validate_list METHODS "${METHOD_VALUES[@]}"
 for method in "${METHOD_VALUES[@]}"; do
